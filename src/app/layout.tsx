@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import OptimizedHeader from '@/components/homenew/optimized-header';
 import NewFooter from '@/components/homenew/footer';
@@ -6,7 +6,11 @@ import NewFooter from '@/components/homenew/footer';
 export const metadata: Metadata = {
   title: 'Envíos DosRuedas | Mensajería & Delivery Confiable en Mar del Plata',
   description: 'Tu solución integral de logística urbana en Mar del Plata. Conectamos tu negocio con tus clientes de forma rápida, segura y económica.',
-  viewport: 'width=device-width, initial-scale=1',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -15,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="scroll-smooth">
+    <html lang="es" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
