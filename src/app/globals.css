@@ -1,51 +1,29 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 52 60% 98%;
+    --background: 210 40% 98%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 48 98% 52%;
+    --primary: 45 93% 47%;
     --primary-foreground: 222 47% 11%;
-    --secondary: 48 98% 90%;
+    --secondary: 210 40% 96.1%;
     --secondary-foreground: 222 47% 11%;
-    --muted: 52 20% 90%;
-    --muted-foreground: 222 47% 40%;
-    --accent: 18 100% 50%;
-    --accent-foreground: 0 0% 100%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 222 47% 11%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 48 20% 85%;
-    --input: 48 20% 85%;
-    --ring: 48 98% 52%;
-    --radius: 1rem;
-  }
-  .dark {
-    --background: 222 47% 5%;
-    --foreground: 52 60% 98%;
-    --card: 222 47% 8%;
-    --card-foreground: 52 60% 98%;
-    --popover: 222 47% 8%;
-    --popover-foreground: 52 60% 98%;
-    --primary: 48 98% 52%;
-    --primary-foreground: 222 47% 11%;
-    --secondary: 222 47% 15%;
-    --secondary-foreground: 52 60% 98%;
-    --muted: 222 47% 15%;
-    --muted-foreground: 222 47% 65%;
-    --accent: 18 100% 50%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 222 47% 20%;
-    --input: 222 47% 20%;
-    --ring: 48 98% 52%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 45 93% 47%;
+    --radius: 0.75rem;
   }
 }
 
@@ -54,17 +32,26 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body;
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-headline font-bold tracking-tight;
+    @apply font-headline tracking-tight text-slate-900;
   }
 }
 
-.glass-card {
-  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.glass-morphism {
+  @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-sm;
 }
 
 .hover-lift {
-  @apply transition-transform duration-300 hover:-translate-y-1 hover:shadow-2xl;
+  @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-slate-200;
 }
