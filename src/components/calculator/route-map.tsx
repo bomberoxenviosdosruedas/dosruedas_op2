@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -11,11 +10,10 @@ interface RouteMapProps {
 const mapContainerStyle = {
   width: '100%',
   height: '100%',
-  borderRadius: '2rem',
 };
 
 const center = {
-  lat: -38.0055, // Mar del Plata Center
+  lat: -38.0055, 
   lng: -57.5426,
 };
 
@@ -23,63 +21,23 @@ const options = {
   disableDefaultUI: true,
   zoomControl: true,
   styles: [
-    {
-      "featureType": "all",
-      "elementType": "geometry.fill",
-      "stylers": [{"weight": "2.00"}]
-    },
-    {
-      "featureType": "all",
-      "elementType": "geometry.stroke",
-      "stylers": [{"color": "#9c9c9c"}]
-    },
-    {
-      "featureType": "all",
-      "elementType": "labels.text",
-      "stylers": [{"visibility": "on"}]
-    },
-    {
-      "featureType": "landscape",
-      "elementType": "all",
-      "stylers": [{"color": "#f2f2f2"}]
-    },
-    {
-      "featureType": "poi",
-      "elementType": "all",
-      "stylers": [{"visibility": "off"}]
-    },
-    {
-      "featureType": "road",
-      "elementType": "all",
-      "stylers": [{"saturation": -100}, {"lightness": 45}]
-    },
-    {
-      "featureType": "road.highway",
-      "elementType": "all",
-      "stylers": [{"visibility": "simplified"}]
-    },
-    {
-      "featureType": "road.arterial",
-      "elementType": "labels.icon",
-      "stylers": [{"visibility": "off"}]
-    },
-    {
-      "featureType": "transit",
-      "elementType": "all",
-      "stylers": [{"visibility": "off"}]
-    },
-    {
-      "featureType": "water",
-      "elementType": "all",
-      "stylers": [{"color": "#ffd200"}, {"visibility": "on"}]
-    }
+    { "elementType": "geometry", "stylers": [{ "color": "#121721" }] },
+    { "elementType": "labels.text.fill", "stylers": [{ "color": "#4d5d7a" }] },
+    { "elementType": "labels.text.stroke", "stylers": [{ "color": "#121721" }] },
+    { "featureType": "administrative", "elementType": "geometry.stroke", "stylers": [{ "color": "#2c364c" }] },
+    { "featureType": "administrative.land_parcel", "elementType": "labels.text.fill", "stylers": [{ "color": "#4d5d7a" }] },
+    { "featureType": "landscape.natural", "elementType": "geometry", "stylers": [{ "color": "#0d1117" }] },
+    { "featureType": "poi", "elementType": "geometry", "stylers": [{ "color": "#121721" }] },
+    { "featureType": "poi", "elementType": "labels.text.fill", "stylers": [{ "color": "#4d5d7a" }] },
+    { "featureType": "road", "elementType": "geometry", "stylers": [{ "color": "#1b2331" }] },
+    { "featureType": "road.highway", "elementType": "geometry", "stylers": [{ "color": "#232d3f" }] },
+    { "featureType": "water", "elementType": "geometry", "stylers": [{ "color": "#050810" }] }
   ],
 };
 
 export default function RouteMap({ directions }: RouteMapProps) {
   return (
-    <div className="w-full h-full relative group">
-      <div className="absolute inset-0 bg-primary/5 rounded-[2rem] -rotate-1 group-hover:rotate-0 transition-transform duration-500" />
+    <div className="w-full h-full relative">
       <GoogleMap
         mapContainerStyle={mapContainerStyle}
         zoom={13}
@@ -89,8 +47,11 @@ export default function RouteMap({ directions }: RouteMapProps) {
         {directions && <DirectionsRenderer directions={directions} options={{
           polylineOptions: {
             strokeColor: '#f59e0b',
-            strokeWeight: 6,
-            strokeOpacity: 0.8
+            strokeWeight: 5,
+            strokeOpacity: 0.9
+          },
+          markerOptions: {
+            visible: true
           }
         }} />}
       </GoogleMap>

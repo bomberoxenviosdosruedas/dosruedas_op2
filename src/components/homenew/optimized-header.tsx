@@ -30,16 +30,16 @@ export default function OptimizedHeader() {
     <header 
       className={cn(
         "fixed top-0 w-full z-50 transition-all duration-300",
-        isScrolled ? "bg-white/80 backdrop-blur-lg shadow-sm py-3" : "bg-transparent py-5"
+        isScrolled ? "bg-[#050810]/80 backdrop-blur-md border-b border-white/[0.05] py-3" : "bg-transparent py-5"
       )}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="bg-amber-500 p-2 rounded-xl group-hover:rotate-12 transition-transform shadow-lg shadow-amber-500/20">
-            <Bike className="h-6 w-6 text-slate-900" />
+          <div className="bg-amber-500 p-2 rounded-lg group-hover:rotate-12 transition-transform shadow-lg shadow-amber-500/20">
+            <Bike className="h-6 w-6 text-slate-950" />
           </div>
-          <span className="font-headline text-2xl font-bold tracking-tighter text-slate-900">
-            Envíos <span className="text-amber-600 italic">DosRuedas</span>
+          <span className="font-headline text-2xl font-bold tracking-tighter text-white">
+            Envíos <span className="text-amber-500 italic">DosRuedas</span>
           </span>
         </Link>
 
@@ -49,13 +49,13 @@ export default function OptimizedHeader() {
             <Link 
               key={link.name} 
               href={link.href} 
-              className="text-sm font-bold text-slate-600 hover:text-amber-600 transition-colors uppercase tracking-wider"
+              className="text-xs font-bold text-slate-400 hover:text-amber-500 transition-colors uppercase tracking-widest"
             >
               {link.name}
             </Link>
           ))}
           <Link href="/cotizar">
-            <Button className="bg-slate-900 text-white hover:bg-amber-500 hover:text-slate-900 font-bold px-8 rounded-2xl h-12 shadow-xl shadow-slate-900/10 transition-all">
+            <Button className="bg-amber-500 text-slate-950 hover:bg-amber-400 font-bold px-8 rounded-lg h-11 transition-all">
               COTIZAR
             </Button>
           </Link>
@@ -64,11 +64,11 @@ export default function OptimizedHeader() {
         {/* Mobile Toggle */}
         <div className="lg:hidden flex items-center gap-4">
           <Link href="tel:+5492236602699">
-            <Button size="icon" variant="ghost" className="text-amber-600">
+            <Button size="icon" variant="ghost" className="text-amber-500">
               <Phone className="h-5 w-5" />
             </Button>
           </Link>
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-slate-900 p-2">
+          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-white p-2">
             {isMenuOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
           </button>
         </div>
@@ -76,13 +76,13 @@ export default function OptimizedHeader() {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="lg:hidden fixed inset-0 top-[70px] bg-white z-40 p-8 animate-in slide-in-from-top duration-300">
+        <div className="lg:hidden fixed inset-0 top-[70px] bg-[#050810] z-40 p-8 animate-in slide-in-from-top duration-300">
           <div className="flex flex-col gap-6">
             {navLinks.map((link) => (
               <Link 
                 key={link.name} 
                 href={link.href} 
-                className="text-2xl font-bold text-slate-900 border-b border-slate-50 pb-4 flex justify-between items-center group"
+                className="text-2xl font-bold text-white border-b border-white/5 pb-4 flex justify-between items-center group"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {link.name}
@@ -90,7 +90,7 @@ export default function OptimizedHeader() {
               </Link>
             ))}
             <Link href="/cotizar" onClick={() => setIsMenuOpen(false)} className="pt-4">
-              <Button className="w-full bg-amber-500 text-slate-900 text-lg h-16 font-bold rounded-2xl shadow-xl shadow-amber-500/20">
+              <Button className="w-full bg-amber-500 text-slate-950 text-lg h-16 font-bold rounded-lg shadow-xl shadow-amber-500/20">
                 COTIZAR ENVÍO
               </Button>
             </Link>
