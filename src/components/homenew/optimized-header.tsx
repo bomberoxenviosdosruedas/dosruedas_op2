@@ -53,7 +53,7 @@ export default function OptimizedHeader() {
               {link.name}
             </Link>
           ))}
-          <Link href="/cotizador">
+          <Link href="/cotizar">
             <Button className="bg-slate-900 text-white hover:bg-slate-800 font-bold px-6 rounded-full">
               Cotizar
             </Button>
@@ -87,7 +87,7 @@ export default function OptimizedHeader() {
                 {link.name}
               </Link>
             ))}
-            <Link href="/cotizador" onClick={() => setIsMenuOpen(false)}>
+            <Link href="/cotizar" onClick={() => setIsMenuOpen(false)}>
               <Button className="w-full bg-primary text-slate-900 text-lg h-14 font-bold rounded-2xl">
                 Cotizar Envío
               </Button>
