@@ -1,7 +1,16 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Bike, Instagram, Facebook, MessageCircle, Mail, MapPin, ArrowRight } from 'lucide-react';
+import { Bike, Instagram, Facebook, MessageCircle, Mail, MapPin } from 'lucide-react';
 
 export default function NewFooter() {
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
+
   return (
     <footer className="bg-[#050810] text-slate-500 pt-32 pb-16 border-t border-white/[0.05]">
       <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
@@ -72,7 +81,7 @@ export default function NewFooter() {
       
       <div className="container mx-auto px-4 pt-16 border-t border-white/5 text-center">
         <p className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-800">
-          &copy; {new Date().getFullYear()} Envíos DosRuedas &bull; Mar del Plata
+          &copy; {currentYear ?? 2024} Envíos DosRuedas &bull; Mar del Plata
         </p>
       </div>
     </footer>
