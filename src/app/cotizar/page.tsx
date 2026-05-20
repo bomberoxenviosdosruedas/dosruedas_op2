@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
@@ -20,7 +19,8 @@ import {
   Loader2, 
   ChevronRight,
   Info,
-  DollarSign
+  DollarSign,
+  Sparkles
 } from 'lucide-react';
 import RouteMap from '@/components/calculator/route-map';
 import { cn } from '@/lib/utils';
@@ -120,46 +120,49 @@ export default function CotizarPage() {
   };
 
   if (loadError) return <div className="p-20 text-center">Error al cargar Google Maps. Verifique su API Key.</div>;
-  if (!isLoaded) return <div className="h-screen flex items-center justify-center"><Loader2 className="animate-spin h-10 w-10 text-accent" /></div>;
+  if (!isLoaded) return <div className="h-screen flex items-center justify-center bg-slate-50"><Loader2 className="animate-spin h-12 w-12 text-amber-500" /></div>;
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-24 pb-12">
+    <div className="min-h-screen bg-slate-50 pt-32 pb-20">
       <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
-          <div className="space-y-2">
-            <h1 className="text-4xl md:text-6xl font-headline font-bold text-slate-900 tracking-tighter">
-              COTIZADOR <span className="text-accent italic">SMART</span>
+        <div className="flex flex-col lg:flex-row justify-between items-end mb-16 gap-8">
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 text-amber-600 font-black uppercase text-xs tracking-[0.3em]">
+              <Sparkles className="h-4 w-4" /> Inteligencia Logística
+            </div>
+            <h1 className="text-5xl md:text-8xl font-headline font-bold text-slate-900 tracking-tighter leading-none">
+              COTIZADOR <span className="text-amber-500 italic underline decoration-amber-200 underline-offset-8">SMART</span>
             </h1>
-            <p className="text-slate-500 font-medium">Calculá el costo real de tu logística en segundos.</p>
+            <p className="text-slate-500 text-xl font-medium max-w-xl">Calculá el costo exacto de tu logística urbana en Mar del Plata con tecnología GIS avanzada.</p>
           </div>
-          <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm text-xs font-bold text-slate-400 uppercase tracking-widest">
-            <Info className="h-4 w-4 text-accent" />
+          <div className="hidden lg:flex items-center gap-4 bg-white px-8 py-4 rounded-[2rem] border border-slate-100 shadow-xl shadow-slate-200/50 text-xs font-black text-slate-400 uppercase tracking-[0.2em]">
+            <Info className="h-5 w-5 text-amber-500" />
             Tarifas actualizadas 2026
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Panel de Formulario (Izquierda) */}
-          <div className="lg:col-span-5 space-y-6">
-            <Card className="border-none shadow-2xl rounded-[2.5rem] overflow-hidden bg-white">
-              <CardHeader className="bg-slate-900 text-white p-8">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-accent rounded-xl text-slate-900">
-                    <Calculator className="h-6 w-6" />
+          <div className="lg:col-span-5 space-y-8">
+            <Card className="premium-card bg-white p-2">
+              <CardHeader className="bg-slate-900 text-white p-10 rounded-[1.8rem] mb-4">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 bg-amber-500 rounded-2xl text-slate-900 shadow-lg shadow-amber-500/20">
+                    <Calculator className="h-8 w-8" />
                   </div>
                   <div>
-                    <CardTitle className="text-xl">Parámetros del Envío</CardTitle>
-                    <CardDescription className="text-slate-400">Ingresá los detalles para el cálculo.</CardDescription>
+                    <CardTitle className="text-2xl font-bold uppercase tracking-tight">Parámetros</CardTitle>
+                    <CardDescription className="text-slate-400 font-medium">Configurá los detalles de tu envío.</CardDescription>
                   </div>
                 </div>
               </CardHeader>
-              <CardContent className="p-8 space-y-8">
+              <CardContent className="p-10 space-y-10">
                 {/* Direcciones */}
-                <div className="space-y-4">
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-slate-400">Punto de Retiro</Label>
-                    <div className="relative">
-                      <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-accent" />
+                <div className="space-y-6">
+                  <div className="space-y-3">
+                    <Label className="text-xs font-black uppercase tracking-widest text-slate-400">Punto de Retiro (Origen)</Label>
+                    <div className="relative group">
+                      <MapPin className="absolute left-5 top-1/2 -translate-y-1/2 h-6 w-6 text-amber-500 group-focus-within:scale-110 transition-transform" />
                       <Autocomplete
                         onLoad={(autocomplete) => (originRef.current = autocomplete)}
                         onPlaceChanged={() => setOrigin(originRef.current?.getPlace().formatted_address || '')}
@@ -167,7 +170,7 @@ export default function CotizarPage() {
                       >
                         <Input 
                           placeholder="Calle y número en Mar del Plata..." 
-                          className="pl-12 h-14 rounded-2xl border-slate-100 bg-slate-50 focus:bg-white transition-all"
+                          className="h-16 pl-14 rounded-2xl border-slate-100 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-amber-500/20 transition-all font-medium"
                           value={origin}
                           onChange={(e) => setOrigin(e.target.value)}
                         />
@@ -175,10 +178,10 @@ export default function CotizarPage() {
                     </div>
                   </div>
 
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-slate-400">Punto de Entrega</Label>
-                    <div className="relative">
-                      <Navigation className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-accent" />
+                  <div className="space-y-3">
+                    <Label className="text-xs font-black uppercase tracking-widest text-slate-400">Punto de Entrega (Destino)</Label>
+                    <div className="relative group">
+                      <Navigation className="absolute left-5 top-1/2 -translate-y-1/2 h-6 w-6 text-amber-500 group-focus-within:scale-110 transition-transform" />
                       <Autocomplete
                         onLoad={(autocomplete) => (destRef.current = autocomplete)}
                         onPlaceChanged={() => setDestination(destRef.current?.getPlace().formatted_address || '')}
@@ -186,7 +189,7 @@ export default function CotizarPage() {
                       >
                         <Input 
                           placeholder="Destino final..." 
-                          className="pl-12 h-14 rounded-2xl border-slate-100 bg-slate-50 focus:bg-white transition-all"
+                          className="h-16 pl-14 rounded-2xl border-slate-100 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-amber-500/20 transition-all font-medium"
                           value={destination}
                           onChange={(e) => setDestination(e.target.value)}
                         />
@@ -196,27 +199,27 @@ export default function CotizarPage() {
                 </div>
 
                 {/* Opciones de Servicio */}
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-slate-400">Servicio</Label>
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <Label className="text-xs font-black uppercase tracking-widest text-slate-400">Tipo de Servicio</Label>
                     <Select value={serviceType} onValueChange={(v: any) => setServiceType(v)}>
-                      <SelectTrigger className="h-14 rounded-2xl border-slate-100 bg-slate-50">
+                      <SelectTrigger className="h-16 rounded-2xl border-slate-100 bg-slate-50 font-bold focus:ring-amber-500/20">
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="express">Express Inmediato</SelectItem>
-                        <SelectItem value="low-cost">LowCost 24h</SelectItem>
+                      <SelectContent className="rounded-2xl border-slate-100">
+                        <SelectItem value="express" className="font-bold py-3">Express Inmediato</SelectItem>
+                        <SelectItem value="low-cost" className="font-bold py-3">LowCost 24h</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-slate-400">Bultos Extra</Label>
-                    <div className="relative">
-                      <Package className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                  <div className="space-y-3">
+                    <Label className="text-xs font-black uppercase tracking-widest text-slate-400">Bultos Extra</Label>
+                    <div className="relative group">
+                      <Package className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 group-focus-within:text-amber-500 transition-colors" />
                       <Input 
                         type="number" 
                         min={0}
-                        className="pl-10 h-14 rounded-2xl border-slate-100 bg-slate-50"
+                        className="h-16 pl-14 rounded-2xl border-slate-100 bg-slate-50 font-bold"
                         value={extraPackages}
                         onChange={(e) => setExtraPackages(parseInt(e.target.value) || 0)}
                       />
@@ -225,94 +228,99 @@ export default function CotizarPage() {
                 </div>
 
                 {/* Toggle Lluvia */}
-                <div className="flex items-center justify-between p-4 bg-amber-50 rounded-2xl border border-amber-100">
-                  <div className="flex items-center gap-3">
-                    <CloudRain className={cn("h-6 w-6 transition-colors", isRaining ? "text-blue-500" : "text-amber-500")} />
+                <div className="flex items-center justify-between p-6 bg-amber-50/50 rounded-3xl border border-amber-100 transition-all hover:bg-amber-50">
+                  <div className="flex items-center gap-4">
+                    <div className={cn("p-3 rounded-2xl transition-colors shadow-sm", isRaining ? "bg-blue-500 text-white" : "bg-white text-amber-500")}>
+                      <CloudRain className="h-7 w-7" />
+                    </div>
                     <div>
-                      <p className="text-sm font-bold text-slate-900">¿Está lloviendo?</p>
-                      <p className="text-xs text-slate-500">Recargo del 50% por seguridad</p>
+                      <p className="text-base font-black text-slate-900 uppercase tracking-tight">¿Está lloviendo?</p>
+                      <p className="text-xs text-slate-500 font-bold uppercase tracking-widest">Recargo del 50% aplicado</p>
                     </div>
                   </div>
-                  <Switch checked={isRaining} onCheckedChange={setIsRaining} />
+                  <Switch checked={isRaining} onCheckedChange={setIsRaining} className="data-[state=checked]:bg-blue-500 scale-125" />
                 </div>
 
                 <Button 
-                  className="w-full h-16 bg-accent text-slate-900 hover:bg-slate-900 hover:text-white rounded-2xl font-bold text-lg shadow-xl shadow-accent/20 transition-all active:scale-95"
+                  className="w-full h-20 bg-amber-500 text-slate-900 hover:bg-slate-900 hover:text-white rounded-[2rem] font-black text-xl shadow-2xl shadow-amber-500/20 transition-all active:scale-95 group overflow-hidden relative"
                   onClick={calculateRoute}
                   disabled={calculating || !origin || !destination}
                 >
-                  {calculating ? <Loader2 className="animate-spin h-6 w-6" /> : "Calcular Ruta y Tarifa"}
+                  <span className="relative z-10 flex items-center gap-3">
+                    {calculating ? <Loader2 className="animate-spin h-7 w-7" /> : "CALCULAR RUTA Y TARIFA"}
+                    {!calculating && <ChevronRight className="h-6 w-6 group-hover:translate-x-1 transition-transform" />}
+                  </span>
                 </Button>
               </CardContent>
             </Card>
           </div>
 
           {/* Mapa y Resultados (Derecha) */}
-          <div className="lg:col-span-7 h-[600px] lg:h-[750px] relative">
+          <div className="lg:col-span-7 h-[700px] lg:h-[850px] relative rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white">
             <RouteMap directions={directions} />
 
             {/* Pricing Card Over Map */}
             {priceDetails && !calculating && (
-              <div className="absolute top-6 left-6 right-6 lg:left-auto lg:right-6 lg:w-80 animate-fade-in">
-                <Card className="border-none shadow-2xl rounded-3xl overflow-hidden bg-white/95 backdrop-blur-md">
-                  <div className="bg-accent p-4 flex justify-between items-center">
-                    <span className="text-xs font-black uppercase tracking-widest text-slate-900">Desglose Final</span>
-                    <Bike className="h-5 w-5 text-slate-900" />
+              <div className="absolute top-8 left-8 right-8 lg:left-auto lg:right-8 lg:w-96 animate-fade-in">
+                <Card className="border-none shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] rounded-[3rem] overflow-hidden bg-white/95 backdrop-blur-xl border border-white/20">
+                  <div className="bg-slate-900 p-6 flex justify-between items-center text-white">
+                    <span className="text-xs font-black uppercase tracking-[0.3em] text-amber-500">Desglose Final</span>
+                    <Bike className="h-6 w-6 text-amber-500" />
                   </div>
-                  <CardContent className="p-6 space-y-4">
-                    <div className="flex justify-between items-center text-sm font-medium">
-                      <span className="text-slate-500">Distancia:</span>
-                      <span className="text-slate-900">{distance}</span>
-                    </div>
-                    <div className="flex justify-between items-center text-sm font-medium">
-                      <span className="text-slate-500">Tiempo est.:</span>
-                      <span className="text-slate-900">{duration}</span>
+                  <CardContent className="p-10 space-y-8">
+                    <div className="grid grid-cols-2 gap-6">
+                      <div className="space-y-1">
+                        <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Distancia</span>
+                        <p className="text-xl font-black text-slate-900">{distance}</p>
+                      </div>
+                      <div className="space-y-1 text-right">
+                        <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Tiempo Est.</span>
+                        <p className="text-xl font-black text-slate-900">{duration}</p>
+                      </div>
                     </div>
                     
-                    <div className="h-px bg-slate-100 my-2" />
+                    <div className="h-px bg-slate-100" />
 
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-xs font-bold text-slate-400 uppercase">
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-center text-sm font-bold uppercase tracking-widest text-slate-400">
                         <span>Concepto</span>
                         <span>Monto</span>
                       </div>
-                      <div className="flex justify-between text-sm">
-                        <span className="text-slate-600">Tarifa Base:</span>
-                        <span className="font-bold">${priceDetails.base}</span>
+                      <div className="flex justify-between items-center text-slate-600 font-medium">
+                        <span className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-amber-500 rounded-full" /> Tarifa Base:</span>
+                        <span className="text-slate-900 font-black">${priceDetails.base}</span>
                       </div>
-                      <div className="flex justify-between text-sm">
-                        <span className="text-slate-600">Kilometraje:</span>
-                        <span className="font-bold">${priceDetails.kmPrice}</span>
+                      <div className="flex justify-between items-center text-slate-600 font-medium">
+                        <span className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-amber-500 rounded-full" /> Kilometraje:</span>
+                        <span className="text-slate-900 font-black">${priceDetails.kmPrice}</span>
                       </div>
                       {priceDetails.rainExtra > 0 && (
-                        <div className="flex justify-between text-sm text-blue-600">
-                          <span className="flex items-center gap-1">Recargo Lluvia (50%):</span>
-                          <span className="font-bold">+${priceDetails.rainExtra}</span>
+                        <div className="flex justify-between items-center text-blue-600 font-bold px-4 py-2 bg-blue-50 rounded-xl">
+                          <span className="flex items-center gap-2"><CloudRain className="h-4 w-4" /> Recargo Lluvia (50%):</span>
+                          <span>+${priceDetails.rainExtra}</span>
                         </div>
                       )}
                       {priceDetails.packageExtra > 0 && (
-                        <div className="flex justify-between text-sm text-amber-600">
-                          <span>Bultos Excedentes:</span>
-                          <span className="font-bold">+${priceDetails.packageExtra}</span>
+                        <div className="flex justify-between items-center text-amber-600 font-bold px-4 py-2 bg-amber-50 rounded-xl">
+                          <span className="flex items-center gap-2"><Package className="h-4 w-4" /> Bultos Excedentes:</span>
+                          <span>+${priceDetails.packageExtra}</span>
                         </div>
                       )}
                     </div>
 
-                    <div className="h-px bg-slate-200 my-4" />
-
-                    <div className="text-center space-y-2">
-                      <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Total Estimado</p>
-                      <div className="flex items-center justify-center gap-1">
-                        <span className="text-xl font-bold text-slate-400">$</span>
-                        <span className="text-5xl font-black text-slate-900 tracking-tighter">
+                    <div className="bg-slate-50 p-8 rounded-[2rem] text-center space-y-3 shadow-inner border border-slate-100">
+                      <p className="text-xs font-black text-slate-400 uppercase tracking-[0.3em]">Total Estimado ARS</p>
+                      <div className="flex items-center justify-center gap-2">
+                        <span className="text-2xl font-black text-amber-600 mt-2">$</span>
+                        <span className="text-6xl font-black text-slate-900 tracking-tighter">
                           {priceDetails.total.toLocaleString()}
                         </span>
                       </div>
                     </div>
 
-                    <Button className="w-full h-14 bg-slate-900 text-white hover:bg-accent hover:text-slate-900 rounded-xl font-bold mt-4 group">
-                      Confirmar y Solicitar
-                      <ChevronRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    <Button className="w-full h-20 bg-slate-900 text-white hover:bg-amber-500 hover:text-slate-900 rounded-[1.8rem] font-black text-lg transition-all shadow-xl group">
+                      SOLICITAR ESTE ENVÍO
+                      <ChevronRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                     </Button>
                   </CardContent>
                 </Card>
