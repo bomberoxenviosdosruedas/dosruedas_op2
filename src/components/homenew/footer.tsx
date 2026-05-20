@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Bike, Instagram, Facebook, MessageCircle, Mail, MapPin, ArrowRight } from 'lucide-react';
 
@@ -10,7 +11,7 @@ export default function NewFooter() {
             <div className="bg-primary p-2 rounded-lg">
               <Bike className="h-6 w-6 text-slate-900" />
             </div>
-            <span className="font-headline text-2xl font-bold tracking-tighter">Envíos DosRuedas</span>
+            <span className="font-headline text-2xl font-bold tracking-tighter uppercase">Envíos DosRuedas</span>
           </Link>
           <p className="text-sm leading-relaxed max-w-xs">
             "tu solución confiable" en mensajería y logística urbana. Conectando Mar del Plata con eficiencia y seguridad.
@@ -29,32 +30,31 @@ export default function NewFooter() {
         </div>
 
         <div>
+          <h4 className="text-white font-bold mb-8 uppercase text-xs tracking-widest">Servicios</h4>
+          <ul className="space-y-4 text-sm">
+            <li><Link href="/servicios/envios-express" className="hover:text-primary transition-colors flex items-center gap-2 group"><ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 -ml-5 group-hover:ml-0 transition-all" /> Envíos Express</Link></li>
+            <li><Link href="/servicios/envios-lowcost" className="hover:text-primary transition-colors flex items-center gap-2 group"><ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 -ml-5 group-hover:ml-0 transition-all" /> Envíos LowCost</Link></li>
+            <li><Link href="/servicios/enviosflex" className="hover:text-primary transition-colors flex items-center gap-2 group"><ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 -ml-5 group-hover:ml-0 transition-all" /> Envíos Flex (ML)</Link></li>
+            <li><Link href="/servicios/plan-emprendedores" className="hover:text-primary transition-colors flex items-center gap-2 group"><ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 -ml-5 group-hover:ml-0 transition-all" /> Plan Emprendedores</Link></li>
+          </ul>
+        </div>
+
+        <div>
           <h4 className="text-white font-bold mb-8 uppercase text-xs tracking-widest">Navegación</h4>
           <ul className="space-y-4 text-sm">
-            <li><Link href="/" className="hover:text-primary transition-colors flex items-center gap-2 group"><ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 -ml-5 group-hover:ml-0 transition-all" /> Inicio</Link></li>
-            <li><Link href="/servicios/express" className="hover:text-primary transition-colors flex items-center gap-2 group"><ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 -ml-5 group-hover:ml-0 transition-all" /> Servicios</Link></li>
-            <li><Link href="/cotizador" className="hover:text-primary transition-colors flex items-center gap-2 group"><ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 -ml-5 group-hover:ml-0 transition-all" /> Cotizador</Link></li>
-            <li><Link href="/contacto" className="hover:text-primary transition-colors flex items-center gap-2 group"><ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 -ml-5 group-hover:ml-0 transition-all" /> Contacto</Link></li>
+            <li><Link href="/" className="hover:text-primary transition-colors">Inicio</Link></li>
+            <li><Link href="/cotizador" className="hover:text-primary transition-colors">Cotizador</Link></li>
+            <li><Link href="/contacto" className="hover:text-primary transition-colors">Contacto</Link></li>
+            <li><Link href="/vision" className="hover:text-primary transition-colors">Nosotros</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-white font-bold mb-8 uppercase text-xs tracking-widest">Servicios Express</h4>
+          <h4 className="text-white font-bold mb-8 uppercase text-xs tracking-widest">Contacto Directo</h4>
           <ul className="space-y-4 text-sm">
-            <li><Link href="#" className="hover:text-primary transition-colors">Envíos LowCost</Link></li>
-            <li><Link href="#" className="hover:text-primary transition-colors">Envíos Flex (ML)</Link></li>
-            <li><Link href="#" className="hover:text-primary transition-colors">Logística E-commerce</Link></li>
-            <li><Link href="#" className="hover:text-primary transition-colors">Mensajería Fija</Link></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-white font-bold mb-8 uppercase text-xs tracking-widest">Info Legal</h4>
-          <ul className="space-y-4 text-sm">
-            <li><Link href="#" className="hover:text-primary transition-colors">Términos y Condiciones</Link></li>
-            <li><Link href="#" className="hover:text-primary transition-colors">Privacidad</Link></li>
-            <li className="flex items-start gap-3 mt-4"><MapPin className="h-5 w-5 text-primary shrink-0" /> Mar del Plata, Buenos Aires</li>
+            <li className="flex items-start gap-3"><MapPin className="h-5 w-5 text-primary shrink-0" /> Mar del Plata, Buenos Aires</li>
             <li className="flex items-center gap-3"><Mail className="h-5 w-5 text-primary shrink-0" /> hola@enviosdosruedas.com</li>
+            <li className="flex items-center gap-3"><MessageCircle className="h-5 w-5 text-primary shrink-0" /> WhatsApp: +54 9 223 1234567</li>
           </ul>
         </div>
       </div>

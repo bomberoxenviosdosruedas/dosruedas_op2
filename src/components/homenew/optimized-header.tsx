@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -18,9 +19,10 @@ export default function OptimizedHeader() {
 
   const navLinks = [
     { name: 'Inicio', href: '/' },
-    { name: 'Servicios', href: '/servicios/express' },
-    { name: 'Nosotros', href: '/vision' },
-    { name: 'Contacto', href: '/contacto' },
+    { name: 'Express', href: '/servicios/envios-express' },
+    { name: 'LowCost', href: '/servicios/envios-lowcost' },
+    { name: 'Flex', href: '/servicios/enviosflex' },
+    { name: 'Emprendedores', href: '/servicios/plan-emprendedores' },
   ];
 
   return (
@@ -41,7 +43,7 @@ export default function OptimizedHeader() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
             <Link 
               key={link.name} 
